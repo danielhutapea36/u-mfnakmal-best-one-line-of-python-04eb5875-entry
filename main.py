@@ -13,6 +13,7 @@ It is the whole of RFC 6238: HMAC-SHA1 of the 30-second counter, dynamic
 truncation at the digest's last nibble, top bit masked, mod 10**6.
 """
 
+import ast
 import os
 import sys
 
@@ -34,6 +35,10 @@ def validate(text):
         failures.append("control character present")
     if not any(c.isalpha() for c in text):
         failures.append("no letters")
+    try:
+        ast.parse(text)
+    except SyntaxError as exc:
+        failures.append("not valid Python: %s" % exc)
     return failures
 
 
